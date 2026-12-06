@@ -1,0 +1,18 @@
+schema: spec-driven
+
+context: |
+  App: gamified AI quiz, single player (MVP).
+  Stack: Next.js (App Router, app/ at the repo root) + TypeScript + Tailwind. Tests: Vitest.
+  AI generates the questions; its content can be wrong and must be validated before it is shown.
+  Scoring, streaks and levels are deterministic code with tests, never decided by the AI.
+  Write all artifacts in English.
+
+rules:
+  proposal:
+    - State what happens if the AI fails or generates an incorrect question
+    - Always state what is out of scope
+  specs:
+    - Use Given/When/Then scenarios
+    - Describe behavior, not code
+  tasks:
+    - Each task states how it is verified (a test or a command)
