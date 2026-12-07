@@ -1,7 +1,7 @@
 import "server-only";
 import { prepareRound } from "@/lib/quiz/pipeline";
 import type { RandomSource } from "@/lib/quiz/shuffle";
-import { validateTopic } from "@/lib/quiz/topic";
+import { validateTopic, type TopicResult } from "@/lib/quiz/topic";
 import type { FactChecker, QuestionGenerator, RoundEvent } from "@/lib/quiz/types";
 
 /** Overall limit for preparing a round (spec: "timed out" after 60 seconds). */
@@ -10,6 +10,11 @@ export const ROUND_DEADLINE_MS = 60_000;
 export interface RoundHandlerDeps {
   /** Built per request, so a missing credential fails one round instead of the server. */
   createAdapters: () => { generator: QuestionGenerator; checker: FactChecker };
+  /**
+   * Decides whether a topic may start a round. Defaults to the free-text rules
+   * (validateTopic); local mode accepts only bank topic names.
+   */
+  acceptTopic?: (raw: string) => TopicResult | Promise<TopicResult>;
   deadlineMs?: number;
   random?: RandomSource;
 }
@@ -24,6 +29,7 @@ function jsonError(status: number, error: string): Response {
  */
 export function createRoundHandler(deps: RoundHandlerDeps) {
   const deadlineMs = deps.deadlineMs ?? ROUND_DEADLINE_MS;
+  const acceptTopic = deps.acceptTopic ?? validateTopic;
 
   return async function POST(request: Request): Promise<Response> {
     let body: unknown;
@@ -36,7 +42,13 @@ export function createRoundHandler(deps: RoundHandlerDeps) {
     if (typeof rawTopic !== "string") return jsonError(400, "Please enter a topic.");
 
     // The server is the authority: an invalid topic never reaches the AI.
-    const topic = validateTopic(rawTopic);
+    let topic: TopicResult;
+    try {
+      topic = await acceptTopic(rawTopic);
+    } catch (error) {
+      console.error("Could not check the topic:", (error as Error).message);
+      return jsonError(503, "The quiz service is not available right now.");
+    }
     if (!topic.ok) return jsonError(400, topic.error);
 
     const encoder = new TextEncoder();

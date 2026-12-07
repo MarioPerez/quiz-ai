@@ -1,0 +1,505 @@
+{
+  "topic": "Historia de la Copa del Mundo (1930–2022)",
+  "language": "es",
+  "coverage": "1930–2022",
+  "builtAt": "2026-12-07",
+  "builtWith": "Claude Code (claude-opus-5-5)",
+  "questions": [
+    {
+      "question": "¿Qué país organizó la primera Copa del Mundo, en 1930?",
+      "options": [
+        "Italia",
+        "Uruguay",
+        "Brasil",
+        "Argentina"
+      ],
+      "correctIndex": 1,
+      "explanation": "Uruguay fue elegido sede por su centenario de independencia y por ser bicampeón olímpico.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Uruguay",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó la Copa del Mundo de 1930?",
+      "options": [
+        "Uruguay",
+        "Argentina",
+        "Estados Unidos",
+        "Yugoslavia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Uruguay venció 4-2 a Argentina en la final de Montevideo.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Uruguay",
+        "passed": true
+      }
+    },
+    {
+      "question": "Entre 1930 y 2022, ¿qué selección ganó más Copas del Mundo?",
+      "options": [
+        "Alemania",
+        "Italia",
+        "Argentina",
+        "Brasil"
+      ],
+      "correctIndex": 3,
+      "explanation": "Brasil ganó cinco títulos: 1958, 1962, 1970, 1994 y 2002.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Brasil",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuántas Copas del Mundo ganó Brasil entre 1930 y 2022?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sus títulos fueron en 1958, 1962, 1970, 1994 y 2002.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "5",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó el Mundial de Qatar 2022?",
+      "options": [
+        "Francia",
+        "Argentina",
+        "Croacia",
+        "Brasil"
+      ],
+      "correctIndex": 1,
+      "explanation": "Argentina venció a Francia en la final por penales tras empatar 3-3.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Argentina",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué país organizó el Mundial de 2010, el primero celebrado en África?",
+      "options": [
+        "Sudáfrica",
+        "Egipto",
+        "Nigeria",
+        "Marruecos"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sudáfrica 2010 fue la primera Copa del Mundo disputada en el continente africano.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Sudáfrica",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó el Mundial de 2010?",
+      "options": [
+        "Países Bajos",
+        "Alemania",
+        "Uruguay",
+        "España"
+      ],
+      "correctIndex": 3,
+      "explanation": "España venció 1-0 a Países Bajos en la prórroga con gol de Andrés Iniesta.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "España",
+        "passed": true
+      }
+    },
+    {
+      "question": "Hasta 2022, ¿quién es el máximo goleador en la historia de los Mundiales?",
+      "options": [
+        "Ronaldo Nazário",
+        "Gerd Müller",
+        "Miroslav Klose",
+        "Just Fontaine"
+      ],
+      "correctIndex": 2,
+      "explanation": "El alemán Miroslav Klose marcó 16 goles en cuatro Mundiales (2002-2014).",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Miroslav Klose",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuántos goles marcó Just Fontaine en el Mundial de 1958, récord para una sola edición?",
+      "options": [
+        "9",
+        "13",
+        "10",
+        "11"
+      ],
+      "correctIndex": 1,
+      "explanation": "El francés Just Fontaine marcó 13 goles en Suecia 1958, un récord que sigue vigente hasta 2022.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "13",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué jugador ganó tres Copas del Mundo como futbolista?",
+      "options": [
+        "Pelé",
+        "Diego Maradona",
+        "Franz Beckenbauer",
+        "Zinedine Zidane"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pelé fue campeón con Brasil en 1958, 1962 y 1970.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Pelé",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó el Mundial de 1966 jugando como anfitriona?",
+      "options": [
+        "Alemania Federal",
+        "Portugal",
+        "Italia",
+        "Inglaterra"
+      ],
+      "correctIndex": 3,
+      "explanation": "Inglaterra venció 4-2 a Alemania Federal en la final de Wembley.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Inglaterra",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué Mundial marcó Diego Maradona el gol conocido como «la mano de Dios»?",
+      "options": [
+        "España 1982",
+        "Italia 1990",
+        "México 1986",
+        "Argentina 1978"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lo marcó en los cuartos de final de México 1986.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "México 1986",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Contra qué selección marcó Maradona el gol de «la mano de Dios»?",
+      "options": [
+        "Bélgica",
+        "Inglaterra",
+        "Alemania Federal",
+        "Italia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fue en el partido de cuartos de final Argentina 2-1 Inglaterra, en el Estadio Azteca.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Inglaterra",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección venció 7-1 a Brasil en la semifinal del Mundial 2014?",
+      "options": [
+        "Alemania",
+        "Países Bajos",
+        "Argentina",
+        "Francia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alemania goleó 7-1 a la anfitriona en Belo Horizonte.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Alemania",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó el Mundial de 2014?",
+      "options": [
+        "Argentina",
+        "Países Bajos",
+        "Brasil",
+        "Alemania"
+      ],
+      "correctIndex": 3,
+      "explanation": "Alemania venció 1-0 a Argentina en la prórroga con gol de Mario Götze.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Alemania",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó el Mundial de Rusia 2018?",
+      "options": [
+        "Croacia",
+        "Bélgica",
+        "Francia",
+        "Inglaterra"
+      ],
+      "correctIndex": 2,
+      "explanation": "Francia venció 4-2 a Croacia en la final de Moscú.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Francia",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué dos países organizaron juntos el Mundial de 2002?",
+      "options": [
+        "China y Japón",
+        "Corea del Sur y Japón",
+        "Corea del Sur y China",
+        "Japón y Australia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fue el primer Mundial en Asia y el primero con dos países anfitriones.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Corea del Sur y Japón",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cómo se conoce la victoria de Uruguay sobre Brasil en el partido decisivo del Mundial de 1950?",
+      "options": [
+        "Maracanazo",
+        "Mineirazo",
+        "Centenariazo",
+        "Aztecazo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Uruguay ganó 2-1 en el estadio Maracaná de Río de Janeiro y se coronó campeón.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Maracanazo",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó el Mundial de 1998?",
+      "options": [
+        "Brasil",
+        "Croacia",
+        "Italia",
+        "Francia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Francia, anfitriona, venció 3-0 a Brasil en la final.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Francia",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué jugador fue expulsado en la final de 2006 tras dar un cabezazo a Marco Materazzi?",
+      "options": [
+        "Thierry Henry",
+        "Fabio Cannavaro",
+        "Zinedine Zidane",
+        "Patrick Vieira"
+      ],
+      "correctIndex": 2,
+      "explanation": "Zidane fue expulsado en la prórroga de la final entre Italia y Francia.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Zinedine Zidane",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó el Mundial de 2006?",
+      "options": [
+        "Francia",
+        "Italia",
+        "Alemania",
+        "Portugal"
+      ],
+      "correctIndex": 1,
+      "explanation": "Italia venció a Francia por penales tras empatar 1-1.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Italia",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué Mundial se utilizó por primera vez el VAR (videoarbitraje)?",
+      "options": [
+        "Rusia 2018",
+        "Brasil 2014",
+        "Qatar 2022",
+        "Sudáfrica 2010"
+      ],
+      "correctIndex": 0,
+      "explanation": "El sistema de videoarbitraje debutó en una Copa del Mundo en Rusia 2018.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Rusia 2018",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección fue subcampeona en el Mundial de 2018?",
+      "options": [
+        "Bélgica",
+        "Inglaterra",
+        "Francia",
+        "Croacia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Croacia llegó a su primera final y perdió 4-2 ante Francia.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Croacia",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué país organizó y ganó el Mundial de 1978?",
+      "options": [
+        "Países Bajos",
+        "Alemania Federal",
+        "Argentina",
+        "Brasil"
+      ],
+      "correctIndex": 2,
+      "explanation": "Argentina venció 3-1 a Países Bajos en la prórroga de la final de Buenos Aires.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Argentina",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué jugador marcó tres goles en la final del Mundial 2022?",
+      "options": [
+        "Lionel Messi",
+        "Kylian Mbappé",
+        "Ángel Di María",
+        "Olivier Giroud"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mbappé marcó un triplete para Francia, aunque Argentina ganó por penales.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Kylian Mbappé",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuántas selecciones participaron en cada Mundial entre 1998 y 2022?",
+      "options": [
+        "32",
+        "24",
+        "16",
+        "48"
+      ],
+      "correctIndex": 0,
+      "explanation": "El torneo pasó de 24 a 32 selecciones en Francia 1998.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "32",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó los Mundiales de 1934 y 1938?",
+      "options": [
+        "Uruguay",
+        "Alemania",
+        "Hungría",
+        "Italia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Italia fue la primera selección en ganar dos Copas del Mundo seguidas.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Italia",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección ganó el Mundial de 1954 en el llamado «Milagro de Berna»?",
+      "options": [
+        "Hungría",
+        "Austria",
+        "Alemania Federal",
+        "Uruguay"
+      ],
+      "correctIndex": 2,
+      "explanation": "Alemania Federal venció 3-2 a la favorita Hungría en la final de Berna.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Alemania Federal",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Quién recibió el Balón de Oro al mejor jugador del Mundial 2022?",
+      "options": [
+        "Kylian Mbappé",
+        "Lionel Messi",
+        "Luka Modrić",
+        "Emiliano Martínez"
+      ],
+      "correctIndex": 1,
+      "explanation": "Messi fue elegido mejor jugador del torneo, como ya lo había sido en 2014.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Lionel Messi",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección fue la primera de Asia en llegar a las semifinales de un Mundial?",
+      "options": [
+        "Corea del Sur",
+        "Japón",
+        "Arabia Saudita",
+        "Irán"
+      ],
+      "correctIndex": 0,
+      "explanation": "Corea del Sur alcanzó las semifinales como coanfitriona en 2002.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Corea del Sur",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué selección fue la primera de África en llegar a las semifinales de un Mundial, en 2022?",
+      "options": [
+        "Senegal",
+        "Camerún",
+        "Ghana",
+        "Marruecos"
+      ],
+      "correctIndex": 3,
+      "explanation": "Marruecos eliminó a España y Portugal antes de caer ante Francia en semifinales.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Marruecos",
+        "passed": true
+      }
+    }
+  ]
+}

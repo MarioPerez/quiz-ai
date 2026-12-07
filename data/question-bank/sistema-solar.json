@@ -1,0 +1,489 @@
+{
+  "topic": "Sistema Solar",
+  "language": "es",
+  "coverage": null,
+  "builtAt": "2026-12-07",
+  "builtWith": "Claude Code (claude-opus-5-5)",
+  "questions": [
+    {
+      "question": "¿Cuál es el planeta más cercano al Sol?",
+      "options": [
+        "Venus",
+        "Mercurio",
+        "Tierra",
+        "Marte"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mercurio orbita a unos 58 millones de km del Sol, más cerca que cualquier otro planeta.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Mercurio",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es el planeta más grande del Sistema Solar?",
+      "options": [
+        "Júpiter",
+        "Saturno",
+        "Neptuno",
+        "Urano"
+      ],
+      "correctIndex": 0,
+      "explanation": "Júpiter tiene más del doble de la masa de todos los demás planetas juntos.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Júpiter",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué planeta tiene la temperatura superficial media más alta?",
+      "options": [
+        "Mercurio",
+        "Marte",
+        "Júpiter",
+        "Venus"
+      ],
+      "correctIndex": 3,
+      "explanation": "Aunque Mercurio está más cerca del Sol, la densa atmósfera de CO₂ de Venus produce un efecto invernadero extremo de unos 460 °C.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Venus",
+        "passed": true
+      }
+    },
+    {
+      "question": "Según la definición de la Unión Astronómica Internacional de 2006, ¿cuántos planetas tiene el Sistema Solar?",
+      "options": [
+        "7",
+        "9",
+        "8",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Desde 2006 se reconocen ocho planetas: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "8",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué año la Unión Astronómica Internacional reclasificó a Plutón como planeta enano?",
+      "options": [
+        "1996",
+        "2006",
+        "2001",
+        "2011"
+      ],
+      "correctIndex": 1,
+      "explanation": "En agosto de 2006 la UAI definió qué es un planeta y Plutón pasó a ser planeta enano.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "2006",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué planeta es conocido como el «planeta rojo»?",
+      "options": [
+        "Marte",
+        "Venus",
+        "Mercurio",
+        "Júpiter"
+      ],
+      "correctIndex": 0,
+      "explanation": "El óxido de hierro de su superficie le da a Marte su color rojizo.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Marte",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es la luna más grande del Sistema Solar?",
+      "options": [
+        "Titán",
+        "Calisto",
+        "Ío",
+        "Ganímedes"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ganímedes, satélite de Júpiter, es incluso más grande que el planeta Mercurio.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Ganímedes",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Alrededor de qué planeta orbita la luna Titán?",
+      "options": [
+        "Júpiter",
+        "Urano",
+        "Saturno",
+        "Neptuno"
+      ],
+      "correctIndex": 2,
+      "explanation": "Titán es la mayor luna de Saturno y la única luna conocida con una atmósfera densa.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Saturno",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué planeta gira «de lado», con su eje de rotación inclinado unos 98 grados?",
+      "options": [
+        "Neptuno",
+        "Urano",
+        "Saturno",
+        "Venus"
+      ],
+      "correctIndex": 1,
+      "explanation": "La inclinación de unos 98° de Urano hace que sus polos apunten casi directamente al Sol en parte de su órbita.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Urano",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuánto tarda aproximadamente la luz del Sol en llegar a la Tierra?",
+      "options": [
+        "Unos 8 minutos",
+        "Unos 8 segundos",
+        "Unos 8 horas",
+        "Unos 8 días"
+      ],
+      "correctIndex": 0,
+      "explanation": "A unos 150 millones de km y 300 000 km/s, la luz tarda alrededor de 8 minutos y 20 segundos.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Unos 8 minutos",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué es la Gran Mancha Roja de Júpiter?",
+      "options": [
+        "Un volcán activo",
+        "Un cráter de impacto",
+        "Un océano de metano",
+        "Una tormenta anticiclónica gigante"
+      ],
+      "correctIndex": 3,
+      "explanation": "Es una tormenta más grande que la Tierra que se observa desde hace siglos.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Una tormenta anticiclónica gigante",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Dónde se encuentra el cinturón de asteroides principal?",
+      "options": [
+        "Entre la Tierra y Marte",
+        "Entre Júpiter y Saturno",
+        "Entre Marte y Júpiter",
+        "Más allá de Neptuno"
+      ],
+      "correctIndex": 2,
+      "explanation": "El cinturón principal ocupa la región entre las órbitas de Marte y Júpiter.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Entre Marte y Júpiter",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué planeta enano se encuentra en el cinturón de asteroides?",
+      "options": [
+        "Plutón",
+        "Ceres",
+        "Eris",
+        "Makemake"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ceres es el objeto más grande del cinturón de asteroides y el único planeta enano en él.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Ceres",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es el volcán más alto conocido del Sistema Solar?",
+      "options": [
+        "Olympus Mons",
+        "Mauna Kea",
+        "Maxwell Montes",
+        "Monte Everest"
+      ],
+      "correctIndex": 0,
+      "explanation": "Olympus Mons, en Marte, se eleva unos 22 km sobre el terreno circundante.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Olympus Mons",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué planeta tarda más en girar sobre sí mismo que en dar una vuelta al Sol?",
+      "options": [
+        "Mercurio",
+        "Marte",
+        "Neptuno",
+        "Venus"
+      ],
+      "correctIndex": 3,
+      "explanation": "Venus tarda unos 243 días terrestres en rotar y unos 225 en completar su órbita.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Venus",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cómo se llaman las dos lunas de Marte?",
+      "options": [
+        "Ío y Europa",
+        "Titán y Rea",
+        "Fobos y Deimos",
+        "Tritón y Nereida"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fobos y Deimos son dos pequeñas lunas irregulares, posiblemente asteroides capturados.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Fobos y Deimos",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué tipo de estrella es el Sol?",
+      "options": [
+        "Una gigante roja",
+        "Una enana amarilla (tipo G)",
+        "Una enana blanca",
+        "Una estrella de neutrones"
+      ],
+      "correctIndex": 1,
+      "explanation": "El Sol es una estrella de secuencia principal de tipo espectral G2.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Una enana amarilla (tipo G)",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué elemento es el más abundante en el Sol?",
+      "options": [
+        "Hidrógeno",
+        "Helio",
+        "Carbono",
+        "Oxígeno"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cerca del 73 % de la masa del Sol es hidrógeno, que se fusiona en helio en su núcleo.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Hidrógeno",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué nave espacial fue la primera en sobrevolar Plutón, en 2015?",
+      "options": [
+        "Voyager 1",
+        "Cassini",
+        "Juno",
+        "New Horizons"
+      ],
+      "correctIndex": 3,
+      "explanation": "La sonda New Horizons de la NASA pasó junto a Plutón en julio de 2015.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "New Horizons",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es la luna de Júpiter con mayor actividad volcánica?",
+      "options": [
+        "Europa",
+        "Ganímedes",
+        "Ío",
+        "Calisto"
+      ],
+      "correctIndex": 2,
+      "explanation": "Las fuerzas de marea de Júpiter calientan el interior de Ío, el cuerpo con más actividad volcánica conocido.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Ío",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué luna de Neptuno orbita en sentido contrario a la rotación del planeta?",
+      "options": [
+        "Nereida",
+        "Tritón",
+        "Proteo",
+        "Caronte"
+      ],
+      "correctIndex": 1,
+      "explanation": "La órbita retrógrada de Tritón sugiere que es un objeto capturado del cinturón de Kuiper.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Tritón",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué planeta tiene una densidad media menor que la del agua?",
+      "options": [
+        "Saturno",
+        "Júpiter",
+        "Urano",
+        "Neptuno"
+      ],
+      "correctIndex": 0,
+      "explanation": "La densidad media de Saturno es de unos 0,69 g/cm³, menor que la del agua (1 g/cm³).",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Saturno",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué es una unidad astronómica (UA)?",
+      "options": [
+        "La distancia entre la Tierra y la Luna",
+        "La distancia que recorre la luz en un año",
+        "La distancia media entre el Sol y Plutón",
+        "La distancia media entre la Tierra y el Sol"
+      ],
+      "correctIndex": 3,
+      "explanation": "Una UA equivale a unos 150 millones de kilómetros.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "La distancia media entre la Tierra y el Sol",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál de estos planetas no tiene ninguna luna natural?",
+      "options": [
+        "Marte",
+        "Tierra",
+        "Mercurio",
+        "Neptuno"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mercurio y Venus son los únicos planetas sin lunas; Marte tiene dos y Neptuno más de una docena.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Mercurio",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es el planeta más alejado del Sol?",
+      "options": [
+        "Urano",
+        "Neptuno",
+        "Saturno",
+        "Júpiter"
+      ],
+      "correctIndex": 1,
+      "explanation": "Neptuno orbita a unas 30 UA del Sol; Plutón ya no se considera planeta.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Neptuno",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿De qué están compuestos principalmente los anillos de Saturno?",
+      "options": [
+        "Hielo de agua y fragmentos de roca",
+        "Gas hidrógeno",
+        "Polvo de hierro",
+        "Lava solidificada"
+      ],
+      "correctIndex": 0,
+      "explanation": "Los anillos están formados sobre todo por partículas de hielo de agua, desde granos hasta bloques de varios metros.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Hielo de agua y fragmentos de roca",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuánto tarda aproximadamente la Tierra en dar una vuelta completa alrededor del Sol?",
+      "options": [
+        "360 días",
+        "24 horas",
+        "29,5 días",
+        "365,25 días"
+      ],
+      "correctIndex": 3,
+      "explanation": "Por ese cuarto de día extra se añade un día bisiesto cada cuatro años.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "365,25 días",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cómo se llama la región de cuerpos helados situada más allá de Neptuno, donde está Plutón?",
+      "options": [
+        "Nube de Oort",
+        "Cinturón de asteroides",
+        "Cinturón de Kuiper",
+        "Heliopausa"
+      ],
+      "correctIndex": 2,
+      "explanation": "El cinturón de Kuiper se extiende aproximadamente entre 30 y 50 UA del Sol.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Cinturón de Kuiper",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué planeta se han medido los vientos más rápidos del Sistema Solar?",
+      "options": [
+        "Júpiter",
+        "Neptuno",
+        "Saturno",
+        "Tierra"
+      ],
+      "correctIndex": 1,
+      "explanation": "En Neptuno se han medido vientos de más de 2000 km/h.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Neptuno",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué misión llevó a los primeros seres humanos a la superficie de la Luna en 1969?",
+      "options": [
+        "Apolo 11",
+        "Apolo 13",
+        "Géminis 4",
+        "Vostok 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Neil Armstrong y Buzz Aldrin alunizaron el 20 de julio de 1969 con el Apolo 11.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Apolo 11",
+        "passed": true
+      }
+    }
+  ]
+}

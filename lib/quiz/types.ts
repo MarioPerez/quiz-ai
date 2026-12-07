@@ -77,3 +77,6 @@ export class AiUnavailableError extends Error {
     this.name = "AiUnavailableError";
   }
 }
+
+/** What GET /api/source returns: the active question source and, in local mode, the bank topics. */
+export type SourceInfo = { source: "local"; topics: string[] } | { source: "claude" };

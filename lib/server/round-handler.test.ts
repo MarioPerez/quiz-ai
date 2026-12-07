@@ -137,3 +137,30 @@ describe("round handler", () => {
     }
   });
 });
+
+describe("round handler with a topic policy", () => {
+  it("rejects a topic the policy refuses, with 400 and without creating adapters", async () => {
+    let created = false;
+    const handler = createRoundHandler({
+      createAdapters: () => {
+        created = true;
+        return adapters(async () => ({ status: "ok", candidates: candidates(14) }));
+      },
+      acceptTopic: async () => ({ ok: false, error: "Please choose one of the listed topics." }),
+    });
+    const response = await handler(post({ topic: "Volcanes" }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: "Please choose one of the listed topics." });
+    expect(created).toBe(false);
+  });
+
+  it("answers 503 when the policy cannot run (bank index unreadable)", async () => {
+    const handler = createRoundHandler({
+      createAdapters: () => adapters(async () => ({ status: "ok", candidates: candidates(14) })),
+      acceptTopic: async () => {
+        throw new Error("index missing");
+      },
+    });
+    expect((await handler(post({ topic: "Linux" }))).status).toBe(503);
+  });
+});

@@ -1,7 +1,8 @@
 "use client";
 
-import { useReducer, useState, type FormEvent } from "react";
+import { useEffect, useReducer, useState, type FormEvent } from "react";
 import { requestRound } from "@/lib/quiz/round-client";
+import { fetchSource } from "@/lib/quiz/source-client";
 import {
   correctCount,
   initialRoundState,
@@ -10,9 +11,12 @@ import {
   type RoundState,
 } from "@/lib/quiz/round-state";
 import { TOPIC_MAX_LENGTH, validateTopic } from "@/lib/quiz/topic";
-import type { Outcome, Stage } from "@/lib/quiz/types";
+import type { Outcome, SourceInfo, Stage } from "@/lib/quiz/types";
 
 type Dispatch = (action: RoundAction) => void;
+
+/** Which question source the server uses; loaded once when the page opens. */
+type SourceState = { status: "loading" } | { status: "error" } | { status: "ready"; info: SourceInfo };
 
 const STAGE_LABELS: Record<Stage, string> = {
   generating: "Writing questions…",
@@ -35,6 +39,20 @@ const secondary = `${button} border border-current hover:bg-foreground/10`;
 
 export function QuizRound() {
   const [state, dispatch] = useReducer(roundReducer, initialRoundState);
+  const [source, setSource] = useState<SourceState>({ status: "loading" });
+
+  /** Incremented by "Try again" to fetch the source once more. */
+  const [sourceAttempt, setSourceAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    void fetchSource().then((result) => {
+      if (active) setSource(result.ok ? { status: "ready", info: result.info } : { status: "error" });
+    });
+    return () => {
+      active = false;
+    };
+  }, [sourceAttempt]);
 
   const start = (topic: string) => {
     dispatch({ type: "start", topic });
@@ -44,23 +62,59 @@ export function QuizRound() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-16">
       <h1 className="text-3xl font-semibold tracking-tight">Quiz AI</h1>
-      <Screen state={state} dispatch={dispatch} start={start} />
+      <Screen
+        state={state}
+        source={source}
+        dispatch={dispatch}
+        start={start}
+        retrySource={() => {
+          setSource({ status: "loading" });
+          setSourceAttempt((n) => n + 1);
+        }}
+      />
     </main>
   );
 }
 
 function Screen({
   state,
+  source,
   dispatch,
   start,
+  retrySource,
 }: {
   state: RoundState;
+  source: SourceState;
   dispatch: Dispatch;
   start: (topic: string) => void;
+  retrySource: () => void;
 }) {
   switch (state.phase) {
     case "idle":
-      return <TopicForm initialTopic={state.topic} onStart={start} />;
+      if (source.status === "loading") {
+        return (
+          <p className="opacity-75" aria-live="polite">
+            Loading topics…
+          </p>
+        );
+      }
+      if (source.status === "error") {
+        return (
+          <section className="flex flex-col gap-4" role="alert">
+            <p>{OUTCOME_MESSAGES.ai_unavailable}</p>
+            <div>
+              <button className={primary} onClick={retrySource}>
+                Try again
+              </button>
+            </div>
+          </section>
+        );
+      }
+      return source.info.source === "local" ? (
+        <TopicList topics={source.info.topics} onStart={start} />
+      ) : (
+        <TopicForm initialTopic={state.topic} onStart={start} />
+      );
     case "loading":
       return <Loading topic={state.topic} stage={state.stage} />;
     case "playing":
@@ -159,6 +213,27 @@ function TopicForm({
         </button>
       </div>
     </form>
+  );
+}
+
+/** Local mode: the player picks one of the bank topics (no free text). */
+function TopicList({ topics, onStart }: { topics: string[]; onStart: (topic: string) => void }) {
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-lg">Choose a topic</h2>
+      <ul className="flex flex-col gap-2">
+        {topics.map((topic) => (
+          <li key={topic}>
+            <button
+              className="w-full rounded-lg border border-current px-4 py-3 text-left transition-colors hover:bg-foreground/10"
+              onClick={() => onStart(topic)}
+            >
+              {topic}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

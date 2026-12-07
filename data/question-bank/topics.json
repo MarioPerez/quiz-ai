@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Sistema Solar",
+    "file": "sistema-solar.json"
+  },
+  {
+    "name": "Historia de la Copa del Mundo (1930–2022)",
+    "file": "copa-del-mundo-1930-2022.json"
+  },
+  {
+    "name": "Linux",
+    "file": "linux.json"
+  }
+]

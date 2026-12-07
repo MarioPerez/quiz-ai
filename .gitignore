@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# question bank build files (see data/question-bank/README.md)
+/tmp/bank/

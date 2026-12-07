@@ -1,0 +1,521 @@
+{
+  "topic": "Linux",
+  "language": "es",
+  "coverage": null,
+  "builtAt": "2026-12-07",
+  "builtWith": "Claude Code (claude-opus-5-5)",
+  "questions": [
+    {
+      "question": "¿Quién creó el núcleo (kernel) Linux?",
+      "options": [
+        "Richard Stallman",
+        "Linus Torvalds",
+        "Ken Thompson",
+        "Dennis Ritchie"
+      ],
+      "correctIndex": 1,
+      "explanation": "Linus Torvalds lo inició en 1991 como estudiante de la Universidad de Helsinki.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Linus Torvalds",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué año se publicó la primera versión del núcleo Linux?",
+      "options": [
+        "1991",
+        "1985",
+        "1994",
+        "1989"
+      ],
+      "correctIndex": 0,
+      "explanation": "Torvalds anunció el proyecto y publicó la versión 0.01 en 1991.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "1991",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Bajo qué licencia se distribuye el núcleo Linux?",
+      "options": [
+        "MIT",
+        "Apache 2.0",
+        "BSD",
+        "GPL versión 2"
+      ],
+      "correctIndex": 3,
+      "explanation": "El núcleo usa la GNU General Public License versión 2.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "GPL versión 2",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cómo se llama el pingüino mascota de Linux?",
+      "options": [
+        "Beastie",
+        "Duke",
+        "Tux",
+        "Gnu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tux fue diseñado por Larry Ewing en 1996.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Tux",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué comando muestra la ruta del directorio en el que estás trabajando?",
+      "options": [
+        "cd",
+        "pwd",
+        "ls",
+        "dir"
+      ],
+      "correctIndex": 1,
+      "explanation": "pwd significa «print working directory».",
+      "check": {
+        "method": "independent-answer",
+        "answer": "pwd",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué comando lista el contenido de un directorio?",
+      "options": [
+        "ls",
+        "cd",
+        "pwd",
+        "cat"
+      ],
+      "correctIndex": 0,
+      "explanation": "ls muestra los archivos y directorios; con -l da información detallada.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "ls",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué comando cambia los permisos de un archivo?",
+      "options": [
+        "chown",
+        "chgrp",
+        "umask",
+        "chmod"
+      ],
+      "correctIndex": 3,
+      "explanation": "chmod («change mode») modifica los permisos de lectura, escritura y ejecución.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "chmod",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué comando cambia el propietario de un archivo?",
+      "options": [
+        "chmod",
+        "passwd",
+        "chown",
+        "useradd"
+      ],
+      "correctIndex": 2,
+      "explanation": "chown («change owner») asigna el usuario, y opcionalmente el grupo, de un archivo.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "chown",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué permisos representa el valor octal 755?",
+      "options": [
+        "rw-r--r--",
+        "rwxr-xr-x",
+        "rwxrwxrwx",
+        "rwx------"
+      ],
+      "correctIndex": 1,
+      "explanation": "7 = rwx para el propietario y 5 = r-x para el grupo y para los demás.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "rwxr-xr-x",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es el directorio raíz del sistema de archivos en Linux?",
+      "options": [
+        "/",
+        "C:\\",
+        "/root",
+        "/home"
+      ],
+      "correctIndex": 0,
+      "explanation": "Todo el sistema de archivos cuelga de la raíz «/»; /root es solo el directorio personal del superusuario.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "/",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué directorio contiene normalmente los archivos de configuración del sistema?",
+      "options": [
+        "/bin",
+        "/var",
+        "/tmp",
+        "/etc"
+      ],
+      "correctIndex": 3,
+      "explanation": "En /etc están, por ejemplo, fstab, hosts y passwd.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "/etc",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué directorio contiene los directorios personales de los usuarios normales?",
+      "options": [
+        "/usr",
+        "/root",
+        "/home",
+        "/opt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cada usuario tiene normalmente su carpeta en /home/<usuario>.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "/home",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué usuario tiene el UID 0?",
+      "options": [
+        "nobody",
+        "root",
+        "admin",
+        "daemon"
+      ],
+      "correctIndex": 1,
+      "explanation": "El UID 0 corresponde al superusuario root, que tiene todos los privilegios.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "root",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué comando permite ejecutar otro comando con privilegios de superusuario, si está configurado para tu usuario?",
+      "options": [
+        "sudo",
+        "chmod",
+        "passwd",
+        "whoami"
+      ],
+      "correctIndex": 0,
+      "explanation": "sudo ejecuta comandos como otro usuario, por defecto root, según /etc/sudoers.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "sudo",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué comando busca líneas que coinciden con un patrón dentro de archivos?",
+      "options": [
+        "cat",
+        "touch",
+        "mkdir",
+        "grep"
+      ],
+      "correctIndex": 3,
+      "explanation": "grep filtra las líneas que coinciden con una expresión regular.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "grep",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué comando crea un archivo vacío si no existe?",
+      "options": [
+        "mkdir",
+        "cp",
+        "touch",
+        "rm"
+      ],
+      "correctIndex": 2,
+      "explanation": "touch crea el archivo si no existe o cambia su fecha de modificación si ya existe.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "touch",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué hace el operador | (tubería) en la terminal?",
+      "options": [
+        "Guarda la salida en un archivo",
+        "Envía la salida de un comando como entrada de otro",
+        "Ejecuta un comando en segundo plano",
+        "Separa comandos que no se relacionan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Por ejemplo, «ls | grep txt» filtra la salida de ls con grep.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Envía la salida de un comando como entrada de otro",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué hace el operador > en Bash?",
+      "options": [
+        "Redirige la salida estándar a un archivo y lo sobrescribe",
+        "Añade la salida al final de un archivo",
+        "Lee la entrada desde un archivo",
+        "Compara dos números"
+      ],
+      "correctIndex": 0,
+      "explanation": "> sobrescribe el archivo; >> añade al final y < lee la entrada desde un archivo.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Redirige la salida estándar a un archivo y lo sobrescribe",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué señal envía por defecto el comando kill?",
+      "options": [
+        "SIGKILL",
+        "SIGHUP",
+        "SIGINT",
+        "SIGTERM"
+      ],
+      "correctIndex": 3,
+      "explanation": "kill envía SIGTERM (15), que pide al proceso que termine de forma ordenada.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "SIGTERM",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué comando muestra los procesos en ejecución de forma interactiva y en tiempo real?",
+      "options": [
+        "ls",
+        "df",
+        "top",
+        "cat"
+      ],
+      "correctIndex": 2,
+      "explanation": "top se refresca continuamente y muestra el uso de CPU y memoria por proceso.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "top",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué comando muestra el espacio libre en los sistemas de archivos montados?",
+      "options": [
+        "du",
+        "df",
+        "free",
+        "mount"
+      ],
+      "correctIndex": 1,
+      "explanation": "df («disk free») informa del espacio usado y libre; du mide lo que ocupan archivos y carpetas.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "df",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué gestor de paquetes usan Debian y Ubuntu?",
+      "options": [
+        "apt",
+        "dnf",
+        "pacman",
+        "zypper"
+      ],
+      "correctIndex": 0,
+      "explanation": "apt gestiona paquetes .deb en Debian, Ubuntu y sus derivadas.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "apt",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué gestor de paquetes usa Arch Linux?",
+      "options": [
+        "apt",
+        "dnf",
+        "zypper",
+        "pacman"
+      ],
+      "correctIndex": 3,
+      "explanation": "pacman es el gestor de paquetes de Arch Linux.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "pacman",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué gestor de paquetes usa Fedora?",
+      "options": [
+        "apt",
+        "pacman",
+        "dnf",
+        "emerge"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fedora usa dnf, sucesor de yum, para paquetes RPM.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "dnf",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué sistema de inicio y gestión de servicios usan por defecto Debian, Ubuntu, Fedora y Arch Linux?",
+      "options": [
+        "SysVinit",
+        "systemd",
+        "Upstart",
+        "launchd"
+      ],
+      "correctIndex": 1,
+      "explanation": "Estas distribuciones usan systemd como proceso de inicio (PID 1).",
+      "check": {
+        "method": "independent-answer",
+        "answer": "systemd",
+        "passed": true
+      }
+    },
+    {
+      "question": "Con systemd, ¿qué comando inicia un servicio?",
+      "options": [
+        "systemctl start",
+        "journalctl start",
+        "service-start",
+        "init start"
+      ],
+      "correctIndex": 0,
+      "explanation": "Por ejemplo, «systemctl start nginx» inicia el servicio nginx.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "systemctl start",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué es el núcleo (kernel) de un sistema operativo?",
+      "options": [
+        "El entorno de escritorio gráfico",
+        "El intérprete de comandos",
+        "El gestor de paquetes",
+        "La parte que gestiona el hardware, la memoria y los procesos"
+      ],
+      "correctIndex": 3,
+      "explanation": "El núcleo es el intermediario entre el hardware y los programas.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "La parte que gestiona el hardware, la memoria y los procesos",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál de estos programas es un intérprete de comandos (shell)?",
+      "options": [
+        "GRUB",
+        "Xorg",
+        "Bash",
+        "ext4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bash (Bourne Again SHell) es el shell por defecto en muchas distribuciones.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Bash",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué es GRUB?",
+      "options": [
+        "Un sistema de archivos",
+        "Un gestor de arranque",
+        "Un entorno de escritorio",
+        "Un intérprete de comandos"
+      ],
+      "correctIndex": 1,
+      "explanation": "GRUB carga el núcleo al encender el equipo y permite elegir entre sistemas instalados.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Un gestor de arranque",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál de estos sistemas de archivos es nativo de Linux y de uso muy extendido?",
+      "options": [
+        "ext4",
+        "NTFS",
+        "FAT32",
+        "APFS"
+      ],
+      "correctIndex": 0,
+      "explanation": "ext4 es el sistema de archivos por defecto de muchas distribuciones; NTFS es de Windows y APFS de macOS.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "ext4",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué archivo contiene la lista de cuentas de usuario del sistema?",
+      "options": [
+        "/etc/hosts",
+        "/etc/fstab",
+        "/etc/hostname",
+        "/etc/passwd"
+      ],
+      "correctIndex": 3,
+      "explanation": "/etc/passwd lista los usuarios; los hashes de contraseñas están en /etc/shadow.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "/etc/passwd",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué archivo define los sistemas de archivos que se montan al arrancar?",
+      "options": [
+        "/etc/passwd",
+        "/etc/hosts",
+        "/etc/fstab",
+        "/etc/profile"
+      ],
+      "correctIndex": 2,
+      "explanation": "fstab («file systems table») indica qué se monta, dónde y con qué opciones.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "/etc/fstab",
+        "passed": true
+      }
+    }
+  ]
+}
