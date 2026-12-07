@@ -7,9 +7,12 @@ import {
   correctCount,
   initialRoundState,
   roundReducer,
+  roundStats,
   type RoundAction,
   type RoundState,
 } from "@/lib/quiz/round-state";
+import { DEFAULT_GAME_RULES, resolveGameRules } from "@/lib/scoring/game-rules";
+import { applyRound, createProgressStore, type StorageLike } from "@/lib/scoring/progress";
 import { TOPIC_MAX_LENGTH, validateTopic } from "@/lib/quiz/topic";
 import type { Outcome, SourceInfo, Stage } from "@/lib/quiz/types";
 
@@ -31,6 +34,18 @@ const OUTCOME_MESSAGES: Record<Outcome, string> = {
   timed_out: "Preparing the quiz took too long. Please try again.",
   topic_refused: "We cannot make a quiz about this topic. Please choose a different one.",
 };
+
+/** The active scoring rule and level curve. Always the defaults until an admin change lets them be chosen. */
+const rules = resolveGameRules(DEFAULT_GAME_RULES);
+
+/** Browser storage, or undefined where it is blocked (reading localStorage can throw). */
+function browserStorage(): StorageLike | undefined {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+}
 
 const button =
   "rounded-lg px-4 py-2 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
@@ -120,19 +135,7 @@ function Screen({
     case "playing":
       return <QuestionView state={state} dispatch={dispatch} />;
     case "summary":
-      return (
-        <section className="flex flex-col gap-4" aria-live="polite">
-          <h2 className="text-xl font-semibold">Round complete: {state.topic}</h2>
-          <p className="text-4xl font-bold">
-            {correctCount(state.questions, state.answers)}/{state.questions.length} correct
-          </p>
-          <div>
-            <button className={primary} onClick={() => dispatch({ type: "playAgain" })}>
-              Play again
-            </button>
-          </div>
-        </section>
-      );
+      return <Summary state={state} dispatch={dispatch} />;
     case "error":
       return (
         <section className="flex flex-col gap-4" role="alert">
@@ -260,6 +263,20 @@ function QuestionView({
   const chosen = state.answers[state.index];
   const answered = chosen !== null;
   const isLast = state.index === state.questions.length - 1;
+  const stats = roundStats(state.questions, state.answers, rules.scoring);
+
+  const next = () => {
+    if (!isLast) {
+      dispatch({ type: "next" });
+      return;
+    }
+    // Progress is saved here, once per click, never in an effect (design decision 4).
+    const store = createProgressStore(browserStorage());
+    const before = store.load();
+    const after = applyRound(before, { points: stats.points, bestStreak: stats.bestStreak });
+    store.save(after);
+    dispatch({ type: "next", progress: { before, after } });
+  };
 
   const optionClass = (i: number) => {
     const base = "w-full rounded-lg border px-4 py-3 text-left transition-colors";
@@ -272,9 +289,17 @@ function QuestionView({
 
   return (
     <section className="flex flex-col gap-4">
-      <p className="text-sm opacity-75">
-        Question {state.index + 1} of {state.questions.length}
-      </p>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
+        <p className="opacity-75">
+          Question {state.index + 1} of {state.questions.length}
+        </p>
+        <p aria-label="Round stats" className="flex gap-3 tabular-nums">
+          <span>Correct: {stats.correct}</span>
+          <span>Wrong: {stats.wrong}</span>
+          <span>Points: {stats.points}</span>
+          <span>Streak: {stats.currentStreak}</span>
+        </p>
+      </div>
       <h2 className="text-xl font-semibold">{question.question}</h2>
       <ul className="flex flex-col gap-2">
         {question.options.map((option, i) => (
@@ -294,16 +319,93 @@ function QuestionView({
       {answered && (
         <div className="flex flex-col gap-3" aria-live="polite">
           <p className="font-semibold">
-            {chosen === question.correctIndex ? "Correct!" : "Incorrect."}
+            {chosen === question.correctIndex ? "Correct!" : "Incorrect."}{" "}
+            <span className="tabular-nums">+{stats.lastPoints ?? 0}</span>
           </p>
           <p>{question.explanation}</p>
           <div>
-            <button className={primary} onClick={() => dispatch({ type: "next" })}>
+            <button className={primary} onClick={next}>
               {isLast ? "See results" : "Next"}
             </button>
           </div>
         </div>
       )}
     </section>
+  );
+}
+
+function Summary({
+  state,
+  dispatch,
+}: {
+  state: Extract<RoundState, { phase: "summary" }>;
+  dispatch: Dispatch;
+}) {
+  const stats = roundStats(state.questions, state.answers, rules.scoring);
+  const progress = state.progress;
+
+  return (
+    <section className="flex flex-col gap-4" aria-live="polite">
+      <h2 className="text-xl font-semibold">Round complete: {state.topic}</h2>
+      <p className="text-4xl font-bold">
+        {correctCount(state.questions, state.answers)}/{state.questions.length} correct
+      </p>
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-1 tabular-nums sm:grid-cols-4">
+        <Stat label="Correct" value={stats.correct} />
+        <Stat label="Wrong" value={stats.wrong} />
+        <Stat label="Points" value={`+${stats.points}`} />
+        <Stat label="Best streak this round" value={stats.bestStreak} />
+      </dl>
+      {progress && <LevelProgress before={progress.before.totalPoints} after={progress.after.totalPoints} />}
+      {progress && <p>Best streak ever: {progress.after.bestStreak}</p>}
+      <div>
+        <button className={primary} onClick={() => dispatch({ type: "playAgain" })}>
+          Play again
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: number | string }) {
+  return (
+    <div className="flex flex-col">
+      <dt className="text-sm opacity-75">{label}</dt>
+      <dd className="text-lg font-semibold">{value}</dd>
+    </div>
+  );
+}
+
+function LevelProgress({ before, after }: { before: number; after: number }) {
+  const level = rules.level.levelFor(after);
+  const leveledUp = level > rules.level.levelFor(before);
+  const start = rules.level.levelStart(level);
+  const next = rules.level.levelStart(level + 1);
+  const percent = Math.round(((after - start) / (next - start)) * 100);
+
+  return (
+    <div className="flex flex-col gap-2">
+      {leveledUp && (
+        <p className="rounded-lg bg-green-600/15 px-4 py-2 font-semibold" role="status">
+          Level up! You reached level {level}.
+        </p>
+      )}
+      <div className="flex items-baseline justify-between tabular-nums">
+        <span className="font-semibold">Level {level}</span>
+        <span className="text-sm opacity-75">
+          {after}/{next} points to level {level + 1}
+        </span>
+      </div>
+      <div
+        className="h-2 w-full overflow-hidden rounded-full bg-foreground/15"
+        role="progressbar"
+        aria-label={`Progress to level ${level + 1}`}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+      >
+        <div className="h-full bg-foreground" style={{ width: `${percent}%` }} />
+      </div>
+    </div>
   );
 }

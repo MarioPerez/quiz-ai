@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { streakBonusRule } from "@/lib/scoring/streak-bonus";
 import {
   correctCount,
   initialRoundState,
   roundReducer,
+  roundStats,
   type RoundAction,
   type RoundState,
 } from "./round-state";
@@ -144,5 +146,80 @@ describe("roundReducer", () => {
   it("ignores an out-of-range choice", () => {
     const state = playing();
     expect(roundReducer(state, { type: "answer", choice: 4 })).toBe(state);
+  });
+});
+
+describe("roundStats", () => {
+  const right = (i: number) => questions[i].correctIndex;
+  const wrongChoice = (i: number) => (questions[i].correctIndex + 1) % 4;
+  const answersFrom = (pattern: string) =>
+    questions.map((_, i) => (i < pattern.length ? (pattern[i] === "v" ? right(i) : wrongChoice(i)) : null));
+
+  it("is all zero at round start", () => {
+    expect(roundStats(questions, answersFrom(""), streakBonusRule)).toEqual({
+      correct: 0,
+      wrong: 0,
+      points: 0,
+      currentStreak: 0,
+      bestStreak: 0,
+      lastPoints: null,
+    });
+  });
+
+  it("gives 4 correct, 1 wrong, 50 points, streak 0 after vvvvx", () => {
+    expect(roundStats(questions, answersFrom("vvvvx"), streakBonusRule)).toEqual({
+      correct: 4,
+      wrong: 1,
+      points: 50,
+      currentStreak: 0,
+      bestStreak: 4,
+      lastPoints: 0,
+    });
+  });
+
+  it("shows +15 for the 3rd correct answer in a row", () => {
+    expect(roundStats(questions, answersFrom("vvv"), streakBonusRule)).toMatchObject({
+      points: 35,
+      currentStreak: 3,
+      lastPoints: 15,
+    });
+  });
+
+  it("keeps correct + wrong equal to the answered count", () => {
+    const pattern = "vxvvxvvvxv";
+    for (let n = 0; n <= pattern.length; n++) {
+      const stats = roundStats(questions, answersFrom(pattern.slice(0, n)), streakBonusRule);
+      expect(stats.correct + stats.wrong).toBe(n);
+    }
+  });
+});
+
+describe("summary progress", () => {
+  const before = { totalPoints: 200, bestStreak: 4 };
+  const after = { totalPoints: 315, bestStreak: 6 };
+  const toLastQuestion = () => {
+    let state = playing();
+    for (let i = 0; i < 9; i++) state = run([{ type: "answer", choice: 0 }, { type: "next" }], state);
+    return run([{ type: "answer", choice: 0 }], state);
+  };
+
+  it("carries the progress update into the summary", () => {
+    const state = roundReducer(toLastQuestion(), { type: "next", progress: { before, after } });
+    expect(state).toMatchObject({ phase: "summary", progress: { before, after } });
+  });
+
+  it("has no progress when the final next carries none", () => {
+    expect(roundReducer(toLastQuestion(), { type: "next" })).toMatchObject({ phase: "summary", progress: null });
+  });
+
+  it("ignores progress on a non-final next", () => {
+    const state = run([{ type: "answer", choice: 0 }, { type: "next", progress: { before, after } }], playing());
+    expect(state).toMatchObject({ phase: "playing", index: 1 });
+    expect(state).not.toHaveProperty("progress");
+  });
+
+  it("still ignores a next with progress before answering", () => {
+    const state = playing();
+    expect(roundReducer(state, { type: "next", progress: { before, after } })).toBe(state);
   });
 });

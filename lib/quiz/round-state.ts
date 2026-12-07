@@ -6,7 +6,14 @@
 //                        +--failed--> error(outcome) --retry--> loading
 //                                                     --newTopic--> idle
 
+import type { Progress, ScoringRule } from "@/lib/scoring/types";
 import type { Outcome, Question, Stage } from "./types";
+
+/** Progress before and after the round was added, saved when the last "next" is handled. */
+export interface ProgressUpdate {
+  before: Progress;
+  after: Progress;
+}
 
 export type RoundState =
   | { phase: "idle"; topic: string }
@@ -19,7 +26,14 @@ export type RoundState =
       /** One entry per question: the chosen option, or null while unanswered. */
       answers: (number | null)[];
     }
-  | { phase: "summary"; topic: string; questions: Question[]; answers: (number | null)[] }
+  | {
+      phase: "summary";
+      topic: string;
+      questions: Question[];
+      answers: (number | null)[];
+      /** Null only when the final "next" carried no progress (for example in tests). */
+      progress: ProgressUpdate | null;
+    }
   | { phase: "error"; topic: string; outcome: Outcome };
 
 export type RoundAction =
@@ -28,7 +42,7 @@ export type RoundAction =
   | { type: "round"; questions: Question[] }
   | { type: "failed"; outcome: Outcome }
   | { type: "answer"; choice: number }
-  | { type: "next" }
+  | { type: "next"; progress?: ProgressUpdate }
   | { type: "retry" }
   | { type: "newTopic" }
   | { type: "playAgain" };
@@ -38,6 +52,36 @@ export const initialRoundState: RoundState = { phase: "idle", topic: "" };
 /** Number of answers that match the key. Plain code, never decided by the AI. */
 export function correctCount(questions: Question[], answers: (number | null)[]): number {
   return questions.filter((q, i) => answers[i] === q.correctIndex).length;
+}
+
+/** Live numbers for the round so far (design decision 3). Derived, never stored. */
+export interface RoundStats {
+  correct: number;
+  wrong: number;
+  points: number;
+  currentStreak: number;
+  bestStreak: number;
+  /** Points earned by the latest answer, or null before the first answer. */
+  lastPoints: number | null;
+}
+
+/** Results of the answered questions, in order: true when the answer matches the key. */
+export function answerResults(questions: Question[], answers: (number | null)[]): boolean[] {
+  return questions.flatMap((q, i) => (answers[i] === null || answers[i] === undefined ? [] : [answers[i] === q.correctIndex]));
+}
+
+export function roundStats(questions: Question[], answers: (number | null)[], rule: ScoringRule): RoundStats {
+  const results = answerResults(questions, answers);
+  const score = rule.score(results);
+  const correct = results.filter(Boolean).length;
+  return {
+    correct,
+    wrong: results.length - correct,
+    points: score.points,
+    currentStreak: score.currentStreak,
+    bestStreak: score.bestStreak,
+    lastPoints: score.perAnswer.length > 0 ? score.perAnswer[score.perAnswer.length - 1] : null,
+  };
 }
 
 export function roundReducer(state: RoundState, action: RoundAction): RoundState {
@@ -87,6 +131,7 @@ export function roundReducer(state: RoundState, action: RoundAction): RoundState
         topic: state.topic,
         questions: state.questions,
         answers: state.answers,
+        progress: action.progress ?? null,
       };
     }
 
