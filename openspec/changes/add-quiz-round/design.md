@@ -151,6 +151,10 @@ The SDK client reads `ANTHROPIC_API_KEY` from the server environment. The name h
 - `zod`: output schema for `zodOutputFormat`.
 - `server-only`: build-time guard against importing the adapters into client code.
 
+### 13. API errors are logged on the server (added during implementation)
+
+The player only ever sees `ai_unavailable`, which hides the cause. When a Claude API call fails, `claude-call.ts` logs the error's class name, HTTP status and message to the server console. It never logs request contents, headers or credentials. This was added while running task 10.2, where it showed that the failure was a 400 "credit balance is too low" and not a code or key problem.
+
 ## Risks / Trade-offs
 
 - [Generator and checker are the same model, so they can share a blind spot and both get a question wrong in the same way] -> The proposal accepts this limitation. A different checker model is an easy swap behind the `FactChecker` interface if it proves to be a problem.
