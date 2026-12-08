@@ -31,13 +31,14 @@
 `streakNotice(results, rule, isLastQuestion)` returns `{ kind: "gained", points }`, `{ kind: "lost", nextPoints }` or `null`:
 
 - **gained**: the latest answer is correct, the answer before it is also correct, and the latest answer earned more points than that one. `points` is what the latest answer earned.
-- **lost**: the latest answer is wrong, `isLastQuestion` is false, and `nextCorrectPoints(results)` is lower than `nextCorrectPoints(results without the latest answer)`. `nextPoints` is the new, lower value.
+- **lost**: the latest answer is wrong, `isLastQuestion` is false, the answer before it is correct, and that answer earned more points than `nextCorrectPoints(results)`. `nextPoints` is that new, lower value.
 - otherwise `null`.
 
-Comparing against the answer just before (for gained) and against the value before the wrong answer (for lost) keeps the function free of streak-bonus constants such as `BONUS_FROM_STREAK`, so another rule gets correct messages without code changes.
+Both cases compare with the answer just before, which keeps the function free of streak-bonus constants such as `BONUS_FROM_STREAK`, so another rule gets correct messages without code changes.
 
 - *Alternative:* compare with `BONUS_FROM_STREAK` directly. Rejected: it ties the UI to one rule, which the admin-rules change would then have to undo.
 - *Edge:* with the gained condition requiring the previous answer to be correct, a correct answer after a wrong one (10 > 0) never counts as "gained".
+- *Rejected during implementation:* "lost" as "the next correct answer is worth less than before the wrong answer". On `v v x` the next answer would have been the 3rd in a row (+15), so it announced a loss of a bonus the player never earned, contradicting the "streak without a bonus" scenario. Comparing with what the previous answer actually earned matches it.
 
 ### 3. The UI only formats the notice
 

@@ -6,6 +6,7 @@
 //                        +--failed--> error(outcome) --retry--> loading
 //                                                     --newTopic--> idle
 
+import { nextCorrectPoints } from "@/lib/scoring/next-correct-points";
 import type { Progress, ScoringRule } from "@/lib/scoring/types";
 import type { Outcome, Question, Stage } from "./types";
 
@@ -82,6 +83,34 @@ export function roundStats(questions: Question[], answers: (number | null)[], ru
     bestStreak: score.bestStreak,
     lastPoints: score.perAnswer.length > 0 ? score.perAnswer[score.perAnswer.length - 1] : null,
   };
+}
+
+/** A message about the streak bonus after the latest answer (design decision 2). */
+export type StreakNotice = { kind: "gained"; points: number } | { kind: "lost"; nextPoints: number };
+
+/**
+ * Decides whether the latest answer gained or lost the streak bonus. Uses only the
+ * rule's points, never its constants, so any scoring rule gets correct messages.
+ */
+export function streakNotice(
+  results: readonly boolean[],
+  rule: ScoringRule,
+  isLastQuestion: boolean,
+): StreakNotice | null {
+  const n = results.length;
+  if (n === 0) return null;
+  if (results[n - 1]) {
+    // Gained: a correct answer worth more than the correct answer just before it.
+    if (n < 2 || !results[n - 2]) return null;
+    const { perAnswer } = rule.score(results);
+    return perAnswer[n - 1] > perAnswer[n - 2] ? { kind: "gained", points: perAnswer[n - 1] } : null;
+  }
+  // Lost: a wrong answer after a correct answer that earned more than the next
+  // correct answer is now worth. No next answer on the last question.
+  if (isLastQuestion || n < 2 || !results[n - 2]) return null;
+  const earned = rule.score(results).perAnswer[n - 2];
+  const next = nextCorrectPoints(rule, results);
+  return next < earned ? { kind: "lost", nextPoints: next } : null;
 }
 
 export function roundReducer(state: RoundState, action: RoundAction): RoundState {

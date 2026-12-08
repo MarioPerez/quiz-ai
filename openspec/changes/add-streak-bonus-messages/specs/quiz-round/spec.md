@@ -33,7 +33,7 @@ When a correct answer earns more points than the correct answer just before it, 
 - **THEN** the feedback shows "Streak bonus! Correct answers are now worth +15."
 
 ### Requirement: Answer feedback announces when the streak bonus is lost
-When a wrong answer makes the next correct answer worth less than it was before that wrong answer, the feedback SHALL show "Streak lost. The next correct answer is worth +N.", where N is that new value under the active scoring rule. The message SHALL NOT be shown on the last question of the round. Otherwise no "streak lost" message SHALL be shown.
+When a wrong answer follows a correct answer that earned more points than the next correct answer is now worth, the feedback SHALL show "Streak lost. The next correct answer is worth +N.", where N is that new value under the active scoring rule. The message SHALL NOT be shown on the last question of the round. Otherwise no "streak lost" message SHALL be shown.
 
 #### Scenario: Losing the streak bonus
 - **GIVEN** the player answered the first 4 questions of the round correctly

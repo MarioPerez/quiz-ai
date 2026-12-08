@@ -5,9 +5,11 @@ import {
   initialRoundState,
   roundReducer,
   roundStats,
+  streakNotice,
   type RoundAction,
   type RoundState,
 } from "./round-state";
+import type { ScoringRule } from "@/lib/scoring/types";
 import type { Question } from "./types";
 
 const questions: Question[] = Array.from({ length: 10 }, (_, i) => ({
@@ -221,5 +223,70 @@ describe("summary progress", () => {
   it("still ignores a next with progress before answering", () => {
     const state = playing();
     expect(roundReducer(state, { type: "next", progress: { before, after } })).toBe(state);
+  });
+});
+
+describe("streakNotice", () => {
+  const parse = (pattern: string) => [...pattern].map((c) => c === "v");
+  const notice = (pattern: string, isLastQuestion = false) =>
+    streakNotice(parse(pattern), streakBonusRule, isLastQuestion);
+
+  it("announces the bonus on the 3rd correct answer in a row", () => {
+    expect(notice("vvv")).toEqual({ kind: "gained", points: 15 });
+  });
+
+  it("stays quiet while the bonus is kept", () => {
+    expect(notice("vvvv")).toBeNull();
+  });
+
+  it("stays quiet on a correct answer without a bonus", () => {
+    expect(notice("v")).toBeNull();
+    expect(notice("vv")).toBeNull();
+    expect(notice("vvvxv")).toBeNull();
+  });
+
+  it("announces the loss when a wrong answer ends a bonus streak", () => {
+    expect(notice("vvvvx")).toEqual({ kind: "lost", nextPoints: 10 });
+  });
+
+  it("stays quiet when a streak without a bonus breaks", () => {
+    expect(notice("vvx")).toBeNull();
+    expect(notice("x")).toBeNull();
+    expect(notice("vvvvxx")).toBeNull();
+  });
+
+  it("hides the loss on the last question", () => {
+    expect(notice("vvvvvvvvvx", true)).toBeNull();
+  });
+
+  it("announces the bonus on the last question", () => {
+    expect(notice("vvvvvvxvvv", true)).toEqual({ kind: "gained", points: 15 });
+  });
+
+  it("announces the bonus again after it was lost", () => {
+    expect(notice("vvvxvvv")).toEqual({ kind: "gained", points: 15 });
+  });
+
+  it("is silent before any answer", () => {
+    expect(notice("")).toBeNull();
+  });
+
+  it("takes its values from the rule only", () => {
+    // Fake rule: 5 points, 20 from the 2nd correct answer in a row.
+    const earlyBonus: ScoringRule = {
+      id: "early-bonus",
+      score(results) {
+        let streak = 0;
+        let best = 0;
+        const perAnswer = results.map((correct): number => {
+          streak = correct ? streak + 1 : 0;
+          best = Math.max(best, streak);
+          return correct ? (streak >= 2 ? 20 : 5) : 0;
+        });
+        return { perAnswer, points: perAnswer.reduce((a, b) => a + b, 0), currentStreak: streak, bestStreak: best };
+      },
+    };
+    expect(streakNotice(parse("vv"), earlyBonus, false)).toEqual({ kind: "gained", points: 20 });
+    expect(streakNotice(parse("vvx"), earlyBonus, false)).toEqual({ kind: "lost", nextPoints: 5 });
   });
 });

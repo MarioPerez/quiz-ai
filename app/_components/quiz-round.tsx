@@ -7,7 +7,10 @@ import {
   correctCount,
   initialRoundState,
   roundReducer,
+  answerResults,
   roundStats,
+  streakNotice,
+  type StreakNotice,
   type RoundAction,
   type RoundState,
 } from "@/lib/quiz/round-state";
@@ -264,6 +267,7 @@ function QuestionView({
   const answered = chosen !== null;
   const isLast = state.index === state.questions.length - 1;
   const stats = roundStats(state.questions, state.answers, rules.scoring);
+  const notice = answered ? streakNotice(answerResults(state.questions, state.answers), rules.scoring, isLast) : null;
 
   const next = () => {
     if (!isLast) {
@@ -322,6 +326,7 @@ function QuestionView({
             {chosen === question.correctIndex ? "Correct!" : "Incorrect."}{" "}
             <span className="tabular-nums">+{stats.lastPoints ?? 0}</span>
           </p>
+          {notice && <p className="font-semibold text-amber-600 dark:text-amber-400">{streakMessage(notice)}</p>}
           <p>{question.explanation}</p>
           <div>
             <button className={primary} onClick={next}>
@@ -408,4 +413,11 @@ function LevelProgress({ before, after }: { before: number; after: number }) {
       </div>
     </div>
   );
+}
+
+/** The text of a streak notice (quiz-round spec). The numbers come from the scoring rule. */
+function streakMessage(notice: StreakNotice): string {
+  return notice.kind === "gained"
+    ? `Streak bonus! Correct answers are now worth +${notice.points}.`
+    : `Streak lost. The next correct answer is worth +${notice.nextPoints}.`;
 }

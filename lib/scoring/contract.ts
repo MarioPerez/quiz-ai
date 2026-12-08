@@ -2,6 +2,7 @@
 // Each check returns the list of violations: empty means the rule passes.
 // Any rule added later runs the same checks in its own test file.
 
+import { nextCorrectPoints } from "./next-correct-points";
 import type { LevelCurve, ScoringRule } from "./types";
 
 /** Answer sequences that exercise starts, streaks, resets and long runs. */
@@ -49,6 +50,19 @@ export function scoringRuleViolations(rule: ScoringRule): string[] {
       const prefix = rule.score(results.slice(0, n));
       if (prefix.perAnswer.some((p, i) => p !== score.perAnswer[i])) {
         violations.push(`${label}: scoring the first ${n} answers changes earlier points`);
+        break;
+      }
+    }
+    // The announced value of the next correct answer must never be negative and
+    // must be what a correct answer then earns (streak messages rely on it).
+    for (let n = 0; n < results.length; n++) {
+      const next = nextCorrectPoints(rule, results.slice(0, n));
+      if (!Number.isFinite(next) || next < 0) {
+        violations.push(`${label}: next correct answer after ${n} answers is worth ${next}`);
+        break;
+      }
+      if (results[n] && score.perAnswer[n] !== next) {
+        violations.push(`${label}: answer ${n + 1} earned ${score.perAnswer[n]}, but ${next} was announced`);
         break;
       }
     }
