@@ -1,0 +1,489 @@
+{
+  "topic": "Geografía de Sudamérica",
+  "language": "es",
+  "coverage": null,
+  "builtAt": "2026-12-22",
+  "builtWith": "Claude Code (claude-opus-5-6)",
+  "questions": [
+    {
+      "question": "¿Cuál es el país más extenso de Sudamérica?",
+      "options": [
+        "Argentina",
+        "Perú",
+        "Brasil",
+        "Colombia"
+      ],
+      "correctIndex": 2,
+      "explanation": "Brasil ocupa casi la mitad de la superficie de Sudamérica.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Brasil",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es la montaña más alta de Sudamérica?",
+      "options": [
+        "Aconcagua",
+        "Huascarán",
+        "Chimborazo",
+        "Ojos del Salado"
+      ],
+      "correctIndex": 0,
+      "explanation": "El Aconcagua supera los 6.900 metros y es también la montaña más alta de América.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Aconcagua",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué país se encuentra la cumbre del Aconcagua?",
+      "options": [
+        "Chile",
+        "Perú",
+        "Bolivia",
+        "Argentina"
+      ],
+      "correctIndex": 3,
+      "explanation": "El Aconcagua está en la provincia argentina de Mendoza, cerca de la frontera con Chile.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Argentina",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuáles son los dos países de Sudamérica sin salida al mar?",
+      "options": [
+        "Bolivia y Uruguay",
+        "Bolivia y Paraguay",
+        "Paraguay y Ecuador",
+        "Perú y Paraguay"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bolivia y Paraguay son los únicos países sudamericanos sin costa marítima.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Bolivia y Paraguay",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué lago comparten Bolivia y Perú?",
+      "options": [
+        "Poopó",
+        "Titicaca",
+        "Maracaibo",
+        "Junín"
+      ],
+      "correctIndex": 1,
+      "explanation": "El Titicaca está en el altiplano, a unos 3.800 metros sobre el nivel del mar.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Titicaca",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué país se encuentra el Salto Ángel?",
+      "options": [
+        "Brasil",
+        "Guyana",
+        "Colombia",
+        "Venezuela"
+      ],
+      "correctIndex": 3,
+      "explanation": "El Salto Ángel, la cascada más alta del mundo, está en el Parque Nacional Canaima.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Venezuela",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué dos países comparten las cataratas del Iguazú?",
+      "options": [
+        "Argentina y Brasil",
+        "Brasil y Paraguay",
+        "Argentina y Paraguay",
+        "Brasil y Uruguay"
+      ],
+      "correctIndex": 0,
+      "explanation": "Las cataratas están sobre el río Iguazú, en la frontera entre Argentina y Brasil.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Argentina y Brasil",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué desierto, uno de los más áridos del mundo, está en el norte de Chile?",
+      "options": [
+        "Sechura",
+        "La Guajira",
+        "Atacama",
+        "Monte"
+      ],
+      "correctIndex": 2,
+      "explanation": "Algunas zonas del desierto de Atacama casi no registran lluvias.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Atacama",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es la capital de Paraguay?",
+      "options": [
+        "Montevideo",
+        "Ciudad del Este",
+        "Encarnación",
+        "Asunción"
+      ],
+      "correctIndex": 3,
+      "explanation": "Asunción está a orillas del río Paraguay.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Asunción",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es la capital de Surinam?",
+      "options": [
+        "Georgetown",
+        "Cayena",
+        "Paramaribo",
+        "Puerto España"
+      ],
+      "correctIndex": 2,
+      "explanation": "Paramaribo está a orillas del río Surinam, cerca de la costa atlántica.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Paramaribo",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es el idioma oficial de Surinam?",
+      "options": [
+        "Inglés",
+        "Neerlandés",
+        "Francés",
+        "Portugués"
+      ],
+      "correctIndex": 1,
+      "explanation": "Surinam fue colonia de los Países Bajos hasta 1975.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Neerlandés",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es el idioma oficial de Guyana?",
+      "options": [
+        "Inglés",
+        "Neerlandés",
+        "Español",
+        "Francés"
+      ],
+      "correctIndex": 0,
+      "explanation": "Guyana fue colonia británica hasta 1966.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Inglés",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué país está el Salar de Uyuni?",
+      "options": [
+        "Chile",
+        "Argentina",
+        "Bolivia",
+        "Perú"
+      ],
+      "correctIndex": 2,
+      "explanation": "El Salar de Uyuni, el más grande del mundo, está en el departamento de Potosí.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Bolivia",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿A qué país pertenecen las islas Galápagos?",
+      "options": [
+        "Ecuador",
+        "Perú",
+        "Colombia",
+        "Chile"
+      ],
+      "correctIndex": 0,
+      "explanation": "Las Galápagos están en el océano Pacífico, a unos 1.000 kilómetros de la costa ecuatoriana.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Ecuador",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿A qué país sudamericano pertenece la Isla de Pascua?",
+      "options": [
+        "Perú",
+        "Ecuador",
+        "Argentina",
+        "Chile"
+      ],
+      "correctIndex": 3,
+      "explanation": "La Isla de Pascua, o Rapa Nui, está en la Polinesia y pertenece a Chile desde 1888.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Chile",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué país se encuentra el volcán Cotopaxi?",
+      "options": [
+        "Colombia",
+        "Ecuador",
+        "Perú",
+        "Chile"
+      ],
+      "correctIndex": 1,
+      "explanation": "El Cotopaxi está en los Andes ecuatorianos, al sur de Quito.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Ecuador",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué río forma un gran delta en la costa atlántica de Venezuela?",
+      "options": [
+        "Magdalena",
+        "Orinoco",
+        "Paraná",
+        "São Francisco"
+      ],
+      "correctIndex": 1,
+      "explanation": "El delta del Orinoco está en el noreste de Venezuela.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Orinoco",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál de estos países no limita con Brasil?",
+      "options": [
+        "Perú",
+        "Uruguay",
+        "Colombia",
+        "Chile"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chile y Ecuador son los únicos países sudamericanos que no limitan con Brasil.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Chile",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es el único país sudamericano con costas en el océano Pacífico y en el mar Caribe?",
+      "options": [
+        "Colombia",
+        "Venezuela",
+        "Ecuador",
+        "Perú"
+      ],
+      "correctIndex": 0,
+      "explanation": "Colombia tiene costa en el Pacífico al oeste y en el Caribe al norte.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Colombia",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué capital está en la orilla norte del Río de la Plata?",
+      "options": [
+        "Buenos Aires",
+        "Asunción",
+        "Montevideo",
+        "Santiago"
+      ],
+      "correctIndex": 2,
+      "explanation": "Montevideo está en la orilla norte y Buenos Aires, en la orilla sur.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Montevideo",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué estrecho separa el continente sudamericano de la isla Grande de Tierra del Fuego?",
+      "options": [
+        "Canal Beagle",
+        "Pasaje de Drake",
+        "Estrecho de Bering",
+        "Estrecho de Magallanes"
+      ],
+      "correctIndex": 3,
+      "explanation": "El estrecho lleva el nombre de Fernando de Magallanes, que lo cruzó en 1520.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Estrecho de Magallanes",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es la capital de la Guayana Francesa?",
+      "options": [
+        "Paramaribo",
+        "Georgetown",
+        "Cayena",
+        "Kourou"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cayena es la capital de este departamento de ultramar de Francia.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Cayena",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué país está el Cañón del Colca?",
+      "options": [
+        "Bolivia",
+        "Perú",
+        "Chile",
+        "Ecuador"
+      ],
+      "correctIndex": 1,
+      "explanation": "El Cañón del Colca está en el departamento peruano de Arequipa.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Perú",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es la capital de Brasil?",
+      "options": [
+        "Brasilia",
+        "Río de Janeiro",
+        "São Paulo",
+        "Salvador"
+      ],
+      "correctIndex": 0,
+      "explanation": "Brasilia es la capital desde 1960, cuando reemplazó a Río de Janeiro.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Brasilia",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué línea imaginaria pasa muy cerca de la ciudad de Quito?",
+      "options": [
+        "Trópico de Capricornio",
+        "Trópico de Cáncer",
+        "Ecuador",
+        "Meridiano de Greenwich"
+      ],
+      "correctIndex": 2,
+      "explanation": "La línea del ecuador pasa al norte de Quito y da nombre al país.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Ecuador",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Dónde desemboca el río Magdalena?",
+      "options": [
+        "Mar Caribe",
+        "Océano Pacífico",
+        "Río Amazonas",
+        "Lago de Maracaibo"
+      ],
+      "correctIndex": 0,
+      "explanation": "El Magdalena cruza Colombia de sur a norte y desemboca en el Caribe, cerca de Barranquilla.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Mar Caribe",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué país está el lago de Maracaibo?",
+      "options": [
+        "Colombia",
+        "Ecuador",
+        "Guyana",
+        "Venezuela"
+      ],
+      "correctIndex": 3,
+      "explanation": "El lago de Maracaibo está en el noroeste de Venezuela y se comunica con el mar Caribe.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Venezuela",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cómo se llama la extensa llanura fértil del centro-este de Argentina?",
+      "options": [
+        "Gran Chaco",
+        "Pampa",
+        "Los Llanos",
+        "Altiplano"
+      ],
+      "correctIndex": 1,
+      "explanation": "La Pampa es una de las regiones agrícolas y ganaderas más importantes de Sudamérica.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Pampa",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cuál es la capital de Guyana?",
+      "options": [
+        "Paramaribo",
+        "Georgetown",
+        "Cayena",
+        "Caracas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Georgetown está en la costa atlántica, junto a la desembocadura del río Demerara.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Georgetown",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué océano desemboca el río Amazonas?",
+      "options": [
+        "Pacífico",
+        "Índico",
+        "Antártico",
+        "Atlántico"
+      ],
+      "correctIndex": 3,
+      "explanation": "El Amazonas nace en los Andes peruanos y desemboca en el Atlántico, en Brasil.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Atlántico",
+        "passed": true
+      }
+    }
+  ]
+}

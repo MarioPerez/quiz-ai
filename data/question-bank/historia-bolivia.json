@@ -1,0 +1,473 @@
+{
+  "topic": "Historia de Bolivia (hasta 2009)",
+  "language": "es",
+  "coverage": "hasta 2009",
+  "builtAt": "2026-12-22",
+  "builtWith": "Claude Code (claude-opus-5-6)",
+  "questions": [
+    {
+      "question": "¿En qué fecha se declaró la independencia de Bolivia?",
+      "options": [
+        "16 de julio de 1809",
+        "25 de mayo de 1809",
+        "6 de agosto de 1825",
+        "9 de diciembre de 1824"
+      ],
+      "correctIndex": 2,
+      "explanation": "El acta de independencia se firmó en Chuquisaca, la ciudad que hoy se llama Sucre.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "6 de agosto de 1825",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Cerca de qué lago se desarrolló la cultura Tiwanaku?",
+      "options": [
+        "Poopó",
+        "Uru Uru",
+        "Coipasa",
+        "Titicaca"
+      ],
+      "correctIndex": 3,
+      "explanation": "Las ruinas de Tiwanaku están en el altiplano de La Paz, al sureste del lago Titicaca.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Titicaca",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué metal dio fama mundial al Cerro Rico de Potosí durante la colonia?",
+      "options": [
+        "Oro",
+        "Plata",
+        "Estaño",
+        "Cobre"
+      ],
+      "correctIndex": 1,
+      "explanation": "La plata se explotó desde 1545 y convirtió a Potosí en una de las ciudades más pobladas de América.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Plata",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué ciudad estalló la revolución del 25 de mayo de 1809?",
+      "options": [
+        "La Paz",
+        "Chuquisaca (hoy Sucre)",
+        "Potosí",
+        "Cochabamba"
+      ],
+      "correctIndex": 1,
+      "explanation": "El levantamiento de Chuquisaca se recuerda en Bolivia como el primer grito libertario.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Chuquisaca (hoy Sucre)",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Quién encabezó la revolución del 16 de julio de 1809 en La Paz?",
+      "options": [
+        "Bernardo de Monteagudo",
+        "Esteban Arze",
+        "Manuel Ascencio Padilla",
+        "Pedro Domingo Murillo"
+      ],
+      "correctIndex": 3,
+      "explanation": "Murillo presidió la Junta Tuitiva y fue ejecutado en enero de 1810.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Pedro Domingo Murillo",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué líder aymara dirigió el cerco a La Paz en 1781?",
+      "options": [
+        "Túpac Katari",
+        "Túpac Amaru II",
+        "Tomás Katari",
+        "Pablo Zárate Willka"
+      ],
+      "correctIndex": 0,
+      "explanation": "Julián Apaza, conocido como Túpac Katari, sitió la ciudad durante varios meses.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Túpac Katari",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Quién fue la esposa de Túpac Katari y también dirigente del levantamiento de 1781?",
+      "options": [
+        "Juana Azurduy",
+        "Micaela Bastidas",
+        "Bartolina Sisa",
+        "Gregoria Apaza"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bartolina Sisa comandó tropas durante el cerco a La Paz y fue ejecutada en 1782.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Bartolina Sisa",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué heroína de la independencia luchó junto a su esposo, Manuel Ascencio Padilla?",
+      "options": [
+        "Bartolina Sisa",
+        "Vicenta Juaristi Eguino",
+        "Manuela Sáenz",
+        "Juana Azurduy"
+      ],
+      "correctIndex": 3,
+      "explanation": "Juana Azurduy combatió a los realistas en la zona de Chuquisaca.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Juana Azurduy",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Con qué nombre se conocía el territorio de lo que hoy es Bolivia al final de la época colonial?",
+      "options": [
+        "Nueva Granada",
+        "Banda Oriental",
+        "Alto Perú",
+        "Nueva Extremadura"
+      ],
+      "correctIndex": 2,
+      "explanation": "El Alto Perú correspondía en gran parte a la Real Audiencia de Charcas.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Alto Perú",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Contra qué país combatió Bolivia en la batalla de Ingavi de 1841?",
+      "options": [
+        "Chile",
+        "Perú",
+        "Paraguay",
+        "Brasil"
+      ],
+      "correctIndex": 1,
+      "explanation": "La victoria boliviana en Ingavi puso fin a la invasión peruana.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Perú",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Quién comandó el ejército boliviano en la batalla de Ingavi?",
+      "options": [
+        "José Ballivián",
+        "Andrés de Santa Cruz",
+        "Manuel Isidoro Belzu",
+        "Mariano Melgarejo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ballivián era presidente de Bolivia cuando dirigió la batalla.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "José Ballivián",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Quién fue el Protector de la Confederación Perú-Boliviana?",
+      "options": [
+        "José Ballivián",
+        "Antonio José de Sucre",
+        "Andrés de Santa Cruz",
+        "Agustín Gamarra"
+      ],
+      "correctIndex": 2,
+      "explanation": "Santa Cruz dirigió la Confederación, que existió entre 1836 y 1839.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Andrés de Santa Cruz",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué año comenzó la Guerra del Pacífico?",
+      "options": [
+        "1879",
+        "1866",
+        "1884",
+        "1904"
+      ],
+      "correctIndex": 0,
+      "explanation": "El conflicto comenzó en febrero de 1879 con la ocupación chilena de Antofagasta.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "1879",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué departamento perdió Bolivia ante Chile en la Guerra del Pacífico?",
+      "options": [
+        "Acre",
+        "Tarija",
+        "Pando",
+        "Litoral"
+      ],
+      "correctIndex": 3,
+      "explanation": "Con el Litoral, Bolivia perdió su salida al océano Pacífico.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Litoral",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué batalla murió Eduardo Abaroa?",
+      "options": [
+        "Batalla de Ingavi",
+        "Batalla de Topáter",
+        "Batalla de Boquerón",
+        "Batalla del Alto de la Alianza"
+      ],
+      "correctIndex": 1,
+      "explanation": "Abaroa murió el 23 de marzo de 1879 defendiendo Calama.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Batalla de Topáter",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué año firmaron Bolivia y Chile el Tratado de Paz y Amistad que fijó sus límites?",
+      "options": [
+        "1884",
+        "1904",
+        "1895",
+        "1929"
+      ],
+      "correctIndex": 1,
+      "explanation": "El pacto de 1884 fue solo una tregua; el tratado definitivo se firmó en 1904.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "1904",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Con qué tratado cedió Bolivia el territorio del Acre a Brasil?",
+      "options": [
+        "Tratado de Ancón",
+        "Tratado de Ayacucho",
+        "Tratado de Tordesillas",
+        "Tratado de Petrópolis"
+      ],
+      "correctIndex": 3,
+      "explanation": "El Tratado de Petrópolis se firmó en noviembre de 1903.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Tratado de Petrópolis",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué años se libró la Guerra del Chaco?",
+      "options": [
+        "1932–1935",
+        "1928–1930",
+        "1936–1939",
+        "1941–1944"
+      ],
+      "correctIndex": 0,
+      "explanation": "La guerra comenzó en 1932 y el cese de hostilidades llegó en junio de 1935.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "1932–1935",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Contra qué país combatió Bolivia en la Guerra del Chaco?",
+      "options": [
+        "Argentina",
+        "Brasil",
+        "Paraguay",
+        "Chile"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bolivia y Paraguay se disputaban el control del Chaco Boreal.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Paraguay",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Quién era presidente de Bolivia cuando comenzó la Guerra del Chaco?",
+      "options": [
+        "Hernando Siles",
+        "Germán Busch",
+        "José Luis Tejada Sorzano",
+        "Daniel Salamanca"
+      ],
+      "correctIndex": 3,
+      "explanation": "Salamanca gobernó desde 1931 hasta que los militares lo derrocaron en 1934.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Daniel Salamanca",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué ciudad pasó a ser sede de gobierno después de la Guerra Federal de 1898–1899?",
+      "options": [
+        "Sucre",
+        "Oruro",
+        "La Paz",
+        "Cochabamba"
+      ],
+      "correctIndex": 2,
+      "explanation": "Los poderes Ejecutivo y Legislativo pasaron a La Paz, y Sucre siguió siendo la capital constitucional.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "La Paz",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué año triunfó la Revolución Nacional boliviana?",
+      "options": [
+        "1946",
+        "1952",
+        "1964",
+        "1971"
+      ],
+      "correctIndex": 1,
+      "explanation": "La insurrección se produjo entre el 9 y el 11 de abril de 1952.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "1952",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué partido encabezó la Revolución Nacional de 1952?",
+      "options": [
+        "Movimiento Nacionalista Revolucionario (MNR)",
+        "Falange Socialista Boliviana (FSB)",
+        "Movimiento de Izquierda Revolucionaria (MIR)",
+        "Acción Democrática Nacionalista (ADN)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tras el triunfo, Víctor Paz Estenssoro, líder del MNR, asumió la presidencia.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Movimiento Nacionalista Revolucionario (MNR)",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué año se firmó el decreto de Reforma Agraria en Ucureña?",
+      "options": [
+        "1938",
+        "1964",
+        "1953",
+        "1985"
+      ],
+      "correctIndex": 2,
+      "explanation": "El decreto se firmó el 2 de agosto de 1953 en Ucureña, Cochabamba.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "1953",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué localidad boliviana fue ejecutado Ernesto \"Che\" Guevara en 1967?",
+      "options": [
+        "La Higuera",
+        "Vallegrande",
+        "Camiri",
+        "Samaipata"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fue ejecutado el 9 de octubre de 1967 en la escuela de La Higuera, en Santa Cruz.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "La Higuera",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Quién fue la primera mujer en ocupar la presidencia de Bolivia?",
+      "options": [
+        "Domitila Barrios",
+        "Remedios Loza",
+        "Ana María Romero",
+        "Lidia Gueiler"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lidia Gueiler fue presidenta interina entre 1979 y 1980.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Lidia Gueiler",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué ciudad ocurrió la llamada Guerra del Agua del año 2000?",
+      "options": [
+        "El Alto",
+        "Cochabamba",
+        "Santa Cruz de la Sierra",
+        "Oruro"
+      ],
+      "correctIndex": 1,
+      "explanation": "Las protestas contra la privatización del servicio lograron anular el contrato con Aguas del Tunari.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Cochabamba",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿En qué año asumió Evo Morales la presidencia de Bolivia por primera vez?",
+      "options": [
+        "2002",
+        "2006",
+        "2003",
+        "2009"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ganó las elecciones de diciembre de 2005 y asumió el 22 de enero de 2006.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "2006",
+        "passed": true
+      }
+    },
+    {
+      "question": "¿Qué nombre oficial adoptó el país a partir de la Constitución de 2009?",
+      "options": [
+        "República Federal de Bolivia",
+        "República Bolivariana de Bolivia",
+        "Unión Boliviana",
+        "Estado Plurinacional de Bolivia"
+      ],
+      "correctIndex": 3,
+      "explanation": "El nombre reemplazó al de República de Bolivia.",
+      "check": {
+        "method": "independent-answer",
+        "answer": "Estado Plurinacional de Bolivia",
+        "passed": true
+      }
+    }
+  ]
+}

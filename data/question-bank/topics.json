@@ -10,5 +10,13 @@
   {
     "name": "Linux",
     "file": "linux.json"
+  },
+  {
+    "name": "Geografía de Sudamérica",
+    "file": "geografia-sudamerica.json"
+  },
+  {
+    "name": "Historia de Bolivia (hasta 2009)",
+    "file": "historia-bolivia.json"
   }
 ]
